@@ -1,0 +1,304 @@
+<!doctype html>
+<!--
+  Jake's robotics portfolio · a dependency-free GitHub Pages starter.
+  EDITING GUIDE
+  1. Update the name, introduction, About, and CV sections below.
+  2. Replace the three project templates with real project descriptions.
+  3. Replace each .project-visual with an <img src="assets/your-photo.jpg"
+     alt="Describe your robot">. Keep the surrounding <figure>.
+  4. Change data-category to "hardware", "control", or "perception" to filter.
+  5. Add project-specific repository/demo links inside each project entry.
+  Publish: repository Settings → Pages → Deploy from a branch → main / (root).
+  All styles, illustrations, and scripts are local; no build or install needed.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Jake Park's robotics portfolio. A collection of projects, experiments, and notes on building robots.">
+  <title>Jake Park — Robotics Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317273a'/%3E%3Ctext x='32' y='43' fill='white' font-family='sans-serif' font-size='32' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+  <style>
+    :root { --paper:#fff; --bg:#f7f8fa; --ink:#17273a; --muted:#657181; --line:#e2e7ed; --accent:#167466; --soft:#edf5f2; --blue:#4b7299; --mono:ui-monospace,SFMono-Regular,Consolas,monospace; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none!important; }
+    html { scroll-behavior:smooth; scroll-padding-top:32px; }
+    body { margin:0; color:var(--ink); background:var(--bg); font:15px/1.7 var(--sans); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; }
+    button,a,summary { -webkit-tap-highlight-color:transparent; }
+    a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+    button { cursor:pointer; }
+    svg { display:block; }
+    .skip { position:fixed; top:10px; left:10px; z-index:20; padding:10px 18px; background:var(--ink); color:white; transform:translateY(-150%); }
+    .skip:focus { transform:translateY(0); }
+    .icon { width:17px; height:17px; display:inline-block; vertical-align:middle; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0; }
+    .svg-library { position:absolute; width:0; height:0; overflow:hidden; }
+    .sidebar { position:fixed; inset:0 auto 0 0; width:264px; padding:48px 32px 28px; background:var(--paper); border-right:1px solid var(--line); display:flex; flex-direction:column; z-index:5; }
+    .brand { display:inline-flex; align-items:center; gap:12px; width:fit-content; }
+    .monogram { width:46px; height:46px; border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:650; letter-spacing:-.06em; position:relative; }
+    .monogram::after { content:""; width:7px; height:7px; background:var(--accent); border:3px solid white; border-radius:50%; position:absolute; right:-2px; bottom:0; box-sizing:content-box; }
+    .brand-name { display:block; font-size:17px; font-weight:650; letter-spacing:-.03em; }
+    .brand-caption { display:block; font-size:11px; color:var(--muted); }
+    .sidebar-intro { margin:32px 0 28px; color:var(--muted); font-size:13px; line-height:1.8; max-width:170px; }
+    .nav { display:flex; flex-direction:column; gap:6px; }
+    .nav a { display:flex; gap:13px; align-items:center; padding:11px 14px; margin-left:-14px; border-radius:6px; color:var(--muted); font-size:13px; }
+    .nav a:hover { color:var(--ink); background:var(--bg); }
+    .nav a[aria-current] { background:var(--soft); color:var(--accent); font-weight:600; }
+    .nav .num { font:10px var(--mono); opacity:.7; }
+    .nav .nav-arrow { margin-left:auto; opacity:0; }
+    .nav a[aria-current] .nav-arrow { opacity:1; }
+    .sidebar-bottom { margin-top:auto; padding-top:30px; }
+    .social-link { display:flex; gap:9px; align-items:center; color:var(--muted); font-size:12px; width:fit-content; }
+    .social-link:hover { color:var(--accent); }
+    .sidebar-note { color:#87909c; font:10px/1.7 var(--mono); margin:19px 0 0; }
+    main { max-width:1440px; margin-left:264px; padding:0 64px; }
+    .topline { border-bottom:1px solid var(--line); padding:29px 0 21px; display:flex; justify-content:space-between; gap:12px; color:var(--muted); font:10px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase; }
+    .live { display:flex; align-items:center; gap:8px; }
+    .live::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); }
+    .hero { padding:65px 0 62px; display:grid; grid-template-columns:1.45fr 1fr; align-items:center; gap:30px; }
+    .eyebrow { display:flex; gap:10px; align-items:center; margin:0 0 20px; color:var(--accent); font:10px/1.5 var(--mono); text-transform:uppercase; letter-spacing:.11em; }
+    .eyebrow::before { content:""; width:20px; height:1px; background:currentColor; }
+    h1 { font-size:clamp(34px,3.7vw,58px); letter-spacing:-.055em; font-weight:550; line-height:1.12; margin:0; }
+    h1 span { color:var(--muted); }
+    .intro { max-width:430px; color:var(--muted); margin:23px 0 25px; font-size:14px; line-height:1.85; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:22px; align-items:center; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:10px 16px; border:1px solid var(--ink); border-radius:5px; background:var(--ink); color:white; font-size:12px; font-weight:500; transition:background .15s,transform .15s; }
+    .button:hover { background:#2c4259; transform:translateY(-1px); }
+    .text-link { display:inline-flex; align-items:center; gap:8px; font-size:12px; border-bottom:1px solid transparent; }
+    .text-link:hover { color:var(--accent); border-color:currentColor; }
+    .hero-art { margin:0; min-width:0; position:relative; }
+    .hero-art svg { width:100%; height:auto; }
+    .art-caption { display:flex; justify-content:space-between; color:var(--muted); font:8px/1.5 var(--mono); letter-spacing:.05em; padding:0 14px; }
+    section { scroll-margin-top:32px; }
+    .section-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; border-top:1px solid var(--line); padding:28px 0 22px; }
+    .section-title { display:flex; gap:15px; align-items:baseline; }
+    .section-number { color:var(--accent); font:10px var(--mono); }
+    h2 { font-size:22px; font-weight:550; letter-spacing:-.04em; margin:0; }
+    .section-note { color:var(--muted); font:10px var(--mono); }
+    .project-toolbar { display:flex; justify-content:space-between; align-items:center; gap:15px; margin-bottom:26px; }
+    .filters { display:flex; flex-wrap:wrap; gap:5px; }
+    .filter { border:1px solid transparent; background:transparent; color:var(--muted); font-size:11px; padding:6px 12px; border-radius:4px; }
+    .filter:hover { color:var(--ink); background:#edf0f3; }
+    .filter[aria-pressed="true"] { color:var(--ink); border-color:var(--line); background:white; box-shadow:0 1px 2px #17273a05; }
+    .result-count { color:var(--muted); font:10px var(--mono); white-space:nowrap; }
+    .project { display:grid; grid-template-columns:290px 1fr; gap:30px; padding:0 0 30px; margin-bottom:30px; border-bottom:1px solid var(--line); align-items:start; }
+    .project:last-child { border-bottom:0; margin-bottom:12px; }
+    .project[hidden] { display:none; }
+    .project-figure { margin:0; }
+    .project-visual { width:100%; height:auto; border:1px solid var(--line); border-radius:7px; background:#edf1f4; }
+    .project-figure img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:7px; }
+    .figure-label { font:8px/1.5 var(--mono); color:#788491; display:flex; justify-content:space-between; margin-top:8px; letter-spacing:.025em; }
+    .project-meta { display:flex; align-items:center; gap:10px; margin:0 0 9px; color:var(--muted); font:9px/1.5 var(--mono); }
+    .template-label { color:var(--accent); background:var(--soft); padding:3px 7px; border-radius:3px; }
+    h3 { font-size:21px; line-height:1.3; font-weight:550; letter-spacing:-.035em; margin:0 0 12px; }
+    .project-description { color:var(--muted); font-size:12px; line-height:1.85; margin:0 0 15px; max-width:520px; }
+    .tags { display:flex; flex-wrap:wrap; gap:6px; padding:0; margin:0 0 17px; list-style:none; }
+    .tags li { border:1px solid var(--line); border-radius:3px; font:9px/1.5 var(--mono); color:var(--muted); padding:3px 7px; }
+    details { font-size:11px; }
+    summary { cursor:pointer; width:fit-content; color:var(--ink); list-style:none; display:flex; align-items:center; gap:9px; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:var(--accent); font:16px var(--mono); }
+    details[open] summary::after { content:"−"; }
+    .project-details { background:white; border-left:2px solid #c7dcd6; padding:12px 16px; margin-top:12px; color:var(--muted); }
+    .project-details p { margin:0 0 8px; }
+    .project-details p:last-child { margin:0; }
+    .project-details strong { color:var(--ink); font-weight:550; }
+    .about-grid { display:grid; grid-template-columns:1.35fr 1fr; gap:60px; padding:0 0 36px; }
+    .about-copy { color:var(--muted); font-size:13px; }
+    .about-copy p { margin:0 0 14px; }
+    .about-copy strong { color:var(--ink); font-weight:550; }
+    .small-label { margin:0 0 12px; font:9px var(--mono); letter-spacing:.08em; color:var(--muted); text-transform:uppercase; }
+    .interest-list { list-style:none; padding:0; margin:0; }
+    .interest-list li { display:flex; gap:10px; align-items:center; padding:7px 0; font-size:12px; border-bottom:1px solid var(--line); }
+    .interest-list li::before { content:"↗"; color:var(--accent); font:12px var(--mono); }
+    .cv-intro { display:flex; align-items:start; justify-content:space-between; gap:25px; margin-bottom:24px; }
+    .cv-intro p { color:var(--muted); font-size:12px; max-width:450px; margin:0; }
+    .outline-button { background:white; color:var(--ink); border-color:var(--line); white-space:nowrap; }
+    .outline-button:hover { background:var(--soft); }
+    .cv-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:40px; }
+    .cv-block { padding:20px; background:white; border:1px solid var(--line); border-radius:5px; }
+    .cv-block h3 { font-size:13px; letter-spacing:-.01em; margin-bottom:13px; }
+    .cv-block p { font-size:11px; margin:0; color:var(--muted); }
+    .cv-block .cv-placeholder { color:var(--ink); margin-bottom:4px; }
+    .placeholder-marker { color:var(--accent); font:9px var(--mono); display:block; margin-top:15px; }
+    .contact { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:26px 0 38px; }
+    .contact h3 { margin:0 0 6px; font-size:21px; }
+    .contact p { color:var(--muted); font-size:12px; margin:0; }
+    footer { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding:20px 0 28px; color:var(--muted); font:9px/1.7 var(--mono); }
+    footer a:hover { color:var(--accent); }
+    .print-identity { display:none; }
+    @media(min-width:1700px) { main { margin-right:auto; } }
+    @media(max-width:1200px) { .sidebar { width:230px; padding-left:26px; padding-right:26px; } main { margin-left:230px; padding:0 38px; } .project { grid-template-columns:240px 1fr; gap:25px; } .hero { gap:15px; } }
+    @media(max-width:980px) { .sidebar { width:205px; padding:35px 23px 25px; } main { margin-left:205px; padding:0 30px; } .brand-name { font-size:15px; } .hero { grid-template-columns:1fr; padding:45px 0; } .hero-art { display:none; } h1 { font-size:46px; } .project { grid-template-columns:200px 1fr; gap:22px; } .project-description { font-size:11px; } .about-grid { gap:30px; } }
+    @media(max-width:740px) { html { scroll-padding-top:120px; } .sidebar { position:sticky; inset:0 0 auto; width:100%; padding:15px 22px 0; border-right:0; border-bottom:1px solid var(--line); } .brand { gap:10px; } .monogram { width:33px; height:33px; font-size:12px; } .brand-name { font-size:14px; } .brand-caption { font-size:10px; } .sidebar-intro,.sidebar-bottom { display:none; } .nav { flex-direction:row; gap:20px; margin-top:12px; overflow-x:auto; } .nav a { padding:10px 0 13px; margin:0; border-radius:0; font-size:11px; gap:6px; white-space:nowrap; border-bottom:2px solid transparent; } .nav a[aria-current] { background:transparent; border-color:var(--accent); } .nav .num { font-size:8px; } .nav .nav-arrow { display:none; } main { margin:0; padding:0 24px; } .topline { padding-top:20px; font-size:8px; } .hero { padding:40px 0; } h1 { font-size:clamp(35px,7.5vw,49px); } .intro { font-size:13px; } section { scroll-margin-top:125px; } .project { grid-template-columns:210px 1fr; gap:22px; } .section-heading { padding:24px 0 20px; } }
+    @media(max-width:540px) { .project { grid-template-columns:1fr; gap:20px; margin-bottom:25px; padding-bottom:25px; } .project-visual,.project-figure img { max-height:255px; object-fit:cover; } .project-description { font-size:12px; } .project-meta { font-size:9px; } h3 { font-size:22px; } .section-note { display:none; } .filters { gap:1px; } .filter { padding:6px 9px; font-size:10px; } .result-count { font-size:9px; } .about-grid { grid-template-columns:1fr; gap:20px; } .cv-intro { flex-direction:column; gap:16px; } .cv-grid { grid-template-columns:1fr; } .contact { align-items:start; flex-direction:column; gap:20px; } footer { font-size:8px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none!important; } }
+    @media print { @page { margin:18mm; } body { background:white; color:#111; } .sidebar,.topline,.hero,#projects,#about,#contact,footer,.section-note,.cv-intro,.no-print { display:none!important; } main { padding:0; margin:0; max-width:none; } .print-identity { display:block; margin-bottom:25px; } .print-identity h1 { font-size:28px; } .print-identity p { color:#555; font-size:11px; } .cv-grid { grid-template-columns:1fr; } .cv-block { break-inside:avoid; } .section-heading { border-top:1px solid #aaa; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 H 0 V 24" fill="none" stroke="#d9e1e7" stroke-width=".6"/></pattern>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+      <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.3-4.5-2.3-6.3-2.7M15.5 22v-3.5c0-1 .1-1.5-.5-2 3.2-.4 6.5-1.6 6.5-7a5.5 5.5 0 0 0-1.5-3.8A5 5 0 0 0 19.8 2s-1.2-.4-4 1.5a14 14 0 0 0-7.2 0C5.8 1.6 4.6 2 4.6 2a5 5 0 0 0-.2 3.7A5.5 5.5 0 0 0 3 9.5c0 5.4 3.3 6.6 6.5 7-.5.5-.6 1.1-.5 2V22"/></symbol>
+      <symbol id="arm" viewBox="0 0 360 280">
+        <path d="M47 230H321M180 246V42" stroke="#aab9c5" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
+        <ellipse cx="173" cy="233" rx="76" ry="14" fill="#dde5eb"/>
+        <path d="M133 231 144 209H204L215 231Z" fill="#c1cdd8" stroke="#70869b" stroke-width="1.5"/>
+        <rect x="159" y="174" width="30" height="39" rx="5" fill="#e5ebf0" stroke="#70869b" stroke-width="1.5"/>
+        <path d="M174 179 122 112 136 100 189 166Z" fill="#a6bbcc" stroke="#607c94" stroke-width="1.5"/>
+        <path d="M129 101 227 60 234 78 136 119Z" fill="#d9e2e9" stroke="#607c94" stroke-width="1.5"/>
+        <path d="m233 69 28 32-12 10-29-32Z" fill="#abc5bf" stroke="#43897b" stroke-width="1.5"/>
+        <g fill="#f7f9fb" stroke="#607c94" stroke-width="1.7"><circle cx="174" cy="174" r="16"/><circle cx="129" cy="109" r="15"/><circle cx="230" cy="70" r="12"/></g>
+        <g fill="#70869b"><circle cx="174" cy="174" r="5"/><circle cx="129" cy="109" r="5"/><circle cx="230" cy="70" r="4"/></g>
+        <path d="m252 104 15 1 10 13m-25-14-1 16 10 12m16-14-6 5m-10 9 5-5" fill="none" stroke="#43897b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M190 174a23 23 0 0 0-27-23M145 110a23 23 0 0 0-7-19" fill="none" stroke="#167466" stroke-width="1.3"/>
+        <g font-family="monospace" font-size="9" fill="#6d8192"><text x="199" y="158">θ₁</text><text x="150" y="99">θ₂</text><text x="187" y="45">z</text><text x="319" y="245">x</text></g>
+        <circle cx="270" cy="125" r="3" fill="#167466"/><path d="M281 126h28" stroke="#167466" stroke-width="1" stroke-dasharray="2 3"/>
+      </symbol>
+      <symbol id="rover" viewBox="0 0 360 280">
+        <path d="M39 222H324" stroke="#b5c2cc" stroke-dasharray="4 5"/>
+        <path d="M53 228c20-17 40-22 60-12s29 5 39-8 48-4 71 2 45-7 66-23" fill="none" stroke="#167466" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <ellipse cx="181" cy="216" rx="85" ry="13" fill="#dde5eb"/>
+        <g fill="#53697e" stroke="#354f64" stroke-width="1.5"><rect x="99" y="163" width="22" height="46" rx="8"/><rect x="243" y="163" width="22" height="46" rx="8"/><rect x="118" y="184" width="22" height="43" rx="8"/><rect x="222" y="184" width="22" height="43" rx="8"/></g>
+        <path d="m111 160 69-34 74 35-69 37Z" fill="#e4ebf0" stroke="#70869b" stroke-width="1.5"/>
+        <path d="M111 160v23l74 37v-22m0 22 69-36v-23" fill="#bdcdd9" stroke="#70869b" stroke-width="1.5"/>
+        <path d="m157 151 26-13 29 14-26 14Z" fill="#9db8b3" stroke="#43897b" stroke-width="1.5"/>
+        <path d="M171 148v-33h23v33m-23-33 10-6h23l-10 6m10-6v32l-10 7" fill="#d1dfe6" stroke="#70869b" stroke-width="1.5"/>
+        <circle cx="181" cy="129" r="5" fill="#167466"/>
+        <g fill="none" stroke="#76a79e" stroke-width="1.3"><path d="M149 104a45 45 0 0 1 64 0M136 91a64 64 0 0 1 91 0M123 78a82 82 0 0 1 117 0"/></g>
+        <path d="M184 181v13m-7-7 7-6 7 6" fill="none" stroke="#167466" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="vision" viewBox="0 0 360 280">
+        <rect x="54" y="52" width="252" height="173" rx="5" fill="#e4ebf0" stroke="#8ca1b2" stroke-width="1.5"/>
+        <path d="M54 190 306 141M54 144l252 48M180 52v173" stroke="#cfdae2" fill="none"/>
+        <path d="m143 130 48-24 47 27-48 26Z" fill="#adc3d4" stroke="#70869b" stroke-width="1.5"/>
+        <path d="M143 130v49l47 27v-47m0 47 48-25v-48" fill="#c8d8e3" stroke="#70869b" stroke-width="1.5"/>
+        <path d="M127 136v-28h28m65 0h30v28m0 52v30h-28m-66 0h-29v-30" fill="none" stroke="#167466" stroke-width="2"/>
+        <rect x="127" y="83" width="66" height="17" rx="2" fill="#167466"/>
+        <text x="134" y="95" fill="white" font-family="monospace" font-size="8">OBJECT_01</text>
+        <g fill="#167466"><circle cx="143" cy="130" r="2.5"/><circle cx="191" cy="106" r="2.5"/><circle cx="238" cy="133" r="2.5"/><circle cx="190" cy="159" r="2.5"/></g>
+        <path d="M68 69h17m-17 0v17m224-17h-17m17 0v17M68 209h17m-17 0v-17m224 17h-17m17 0v-17" fill="none" stroke="#8ca1b2"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <aside class="sidebar" aria-label="Profile and navigation">
+    <a class="brand" href="#home" aria-label="Jake Park, home"><span class="monogram" aria-hidden="true">JP</span><span><span class="brand-name">Jake Park</span><span class="brand-caption">Robotics portfolio</span></span></a>
+    <p class="sidebar-intro">A place for the things<br>I build, test, and learn.</p>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#projects" aria-current="location"><span class="num">01</span> Projects <span class="nav-arrow" aria-hidden="true">↗</span></a>
+      <a href="#about"><span class="num">02</span> About <span class="nav-arrow" aria-hidden="true">↗</span></a>
+      <a href="#cv"><span class="num">03</span> Short CV <span class="nav-arrow" aria-hidden="true">↗</span></a>
+      <a href="#contact"><span class="num">04</span> Contact <span class="nav-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a class="social-link" href="https://github.com/JakePark2"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <p class="sidebar-note">DESIGN · BUILD · ITERATE<br>Always a work in progress.</p>
+    </div>
+  </aside>
+
+  <main id="main">
+    <div id="home" class="topline"><span>Jake Park / Project archive</span><span class="live">An evolving collection</span></div>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Robotics &amp; engineering</p>
+        <h1>Building robots.<br><span>Learning by doing.</span></h1>
+        <p class="intro">Hi, I’m Jake. This is my workspace on the web — a collection of robotics projects, experiments, and the thinking behind them.</p>
+        <div class="hero-actions"><a class="button" href="#projects">Explore projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="text-link" href="#cv">View short CV <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+      </div>
+      <figure class="hero-art" aria-label="Technical illustration of a robotic arm">
+        <svg viewBox="0 0 360 280" role="img" aria-label="Robotic arm with labeled joint angles"><rect x="24" y="20" width="312" height="240" fill="url(#grid)"/><use href="#arm"/></svg>
+        <figcaption class="art-caption"><span>FIG. 01 — FROM IDEA TO MOTION</span><span>x / y / z</span></figcaption>
+      </figure>
+    </header>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><div class="section-title"><span class="section-number">01</span><h2 id="projects-heading">Selected projects</h2></div><span class="section-note">A closer look at the work</span></div>
+      <div class="project-toolbar"><div class="filters" role="group" aria-label="Filter projects by topic" hidden><button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button><button class="filter" type="button" data-filter="hardware" aria-pressed="false">Hardware</button><button class="filter" type="button" data-filter="control" aria-pressed="false">Control</button><button class="filter" type="button" data-filter="perception" aria-pressed="false">Perception</button></div><span id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">3 project templates</span></div>
+      <div id="project-list">
+        <!-- PROJECT TEMPLATE 01: replace with your real project. -->
+        <article class="project" data-category="hardware control" aria-labelledby="arm-title">
+          <figure class="project-figure"><svg class="project-visual" viewBox="0 0 360 280" role="img" aria-label="Placeholder schematic of a robotic arm"><rect width="360" height="280" fill="url(#grid)"/><use href="#arm"/></svg><figcaption class="figure-label"><span>01 / MANIPULATION</span><span>SCHEMATIC PLACEHOLDER</span></figcaption></figure>
+          <div><p class="project-meta"><span class="template-label">Project template</span><span>Hardware / Control</span></p><h3 id="arm-title">Robotic arm</h3><p class="project-description">Add your arm project here. Describe what you built, the problem it solves, and how the mechanical design, electronics, and control system work together.</p><ul class="tags" aria-label="Example topics"><li>Mechanical design</li><li>Kinematics</li><li>Motor control</li></ul><details><summary>Project notes</summary><div class="project-details"><p><strong>Goal:</strong> Add the task or question you set out to explore.</p><p><strong>My contribution:</strong> Describe the parts you designed, built, or programmed.</p><p><strong>Outcome:</strong> Add a test result, lesson learned, and what you would improve.</p><p>Replace this illustration with a project photo, and add links to your code or demo here.</p></div></details></div>
+        </article>
+        <!-- PROJECT TEMPLATE 02 -->
+        <article class="project" data-category="hardware control" aria-labelledby="rover-title">
+          <figure class="project-figure"><svg class="project-visual" viewBox="0 0 360 280" role="img" aria-label="Placeholder schematic of a wheeled mobile robot"><rect width="360" height="280" fill="url(#grid)"/><use href="#rover"/></svg><figcaption class="figure-label"><span>02 / MOBILE ROBOTICS</span><span>SCHEMATIC PLACEHOLDER</span></figcaption></figure>
+          <div><p class="project-meta"><span class="template-label">Project template</span><span>Hardware / Control</span></p><h3 id="rover-title">Mobile robot</h3><p class="project-description">A space for a robot that moves through the world. Introduce your platform, how it senses its surroundings, and the approach you used to plan and control its motion.</p><ul class="tags" aria-label="Example topics"><li>Embedded systems</li><li>Navigation</li><li>Sensors</li></ul><details><summary>Project notes</summary><div class="project-details"><p><strong>Goal:</strong> Describe the environment and navigation task.</p><p><strong>My contribution:</strong> Add your chassis, firmware, or planning work.</p><p><strong>Outcome:</strong> Document a real test, its limitations, and your next iteration.</p><p>Add your build photos, source code, or a short demonstration here.</p></div></details></div>
+        </article>
+        <!-- PROJECT TEMPLATE 03 -->
+        <article class="project" data-category="perception" aria-labelledby="vision-title">
+          <figure class="project-figure"><svg class="project-visual" viewBox="0 0 360 280" role="img" aria-label="Placeholder computer vision illustration with an object bounding box"><rect width="360" height="280" fill="url(#grid)"/><use href="#vision"/></svg><figcaption class="figure-label"><span>03 / ROBOT PERCEPTION</span><span>SCHEMATIC PLACEHOLDER</span></figcaption></figure>
+          <div><p class="project-meta"><span class="template-label">Project template</span><span>Perception</span></p><h3 id="vision-title">Robot vision</h3><p class="project-description">Use this entry for a camera or perception experiment. Explain what the robot needs to see, how you process the images, and how that information informs its behavior.</p><ul class="tags" aria-label="Example topics"><li>Computer vision</li><li>Image processing</li><li>Perception</li></ul><details><summary>Project notes</summary><div class="project-details"><p><strong>Goal:</strong> Explain the visual task and why it matters to your robot.</p><p><strong>My contribution:</strong> Describe the camera setup and processing pipeline.</p><p><strong>Outcome:</strong> Add sample outputs and observations from testing.</p><p>Replace the schematic with your own image, and link your implementation here.</p></div></details></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-heading"><div class="section-title"><span class="section-number">02</span><h2 id="about-heading">A little about me</h2></div></div>
+      <div class="about-grid"><div class="about-copy"><p><strong>I’m Jake, and I like building things that move.</strong> This site brings my robotics work together in one place, from early ideas to working prototypes.</p><p>I use this space to document the process: the design decisions, the experiments, and what I learn along the way.</p><!-- Replace this introduction with your own background and interests. --></div><div><p class="small-label">Topics in this collection</p><ul class="interest-list"><li>Robot design &amp; fabrication</li><li>Motion &amp; control</li><li>Embedded systems</li><li>Vision &amp; perception</li></ul></div></div>
+    </section>
+
+    <section id="cv" aria-labelledby="cv-heading">
+      <div class="print-identity"><h1>Jake Park</h1><p>Robotics portfolio · github.com/JakePark2</p></div>
+      <div class="section-heading"><div class="section-title"><span class="section-number">03</span><h2 id="cv-heading">Short CV</h2></div><span class="section-note">Background &amp; experience</span></div>
+      <div class="cv-intro"><p>A starting point for my background. The fields below are placeholders for education, experience, skills, and achievements.</p><button id="print-cv" type="button" class="button outline-button" hidden>Print / Save PDF <svg class="icon" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg></button></div>
+      <div class="cv-grid">
+        <div class="cv-block"><h3>Education</h3><p class="cv-placeholder">Your school or program</p><p>Add your area of study and dates.</p><span class="placeholder-marker">[ Add your details ]</span></div>
+        <div class="cv-block"><h3>Experience</h3><p class="cv-placeholder">Your role or team</p><p>Add a robotics club, team, or other relevant experience.</p><span class="placeholder-marker">[ Add your details ]</span></div>
+        <div class="cv-block"><h3>Technical skills</h3><p class="cv-placeholder">Your tools &amp; technologies</p><p>List the languages, hardware, and design tools you use.</p><span class="placeholder-marker">[ Add your details ]</span></div>
+        <div class="cv-block"><h3>Achievements</h3><p class="cv-placeholder">Your milestones</p><p>Add competitions, completed builds, or other highlights.</p><span class="placeholder-marker">[ Add your details ]</span></div>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-heading"><div class="section-title"><span class="section-number">04</span><h2 id="contact-heading">Contact</h2></div></div>
+      <div class="contact"><div><h3>Find me on GitHub.</h3><p>Explore my code and follow what I’m building next.</p><!-- Add a public contact address here if you want one. --></div><a class="button outline-button" href="https://github.com/JakePark2"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> @JakePark2 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+    </section>
+    <footer><span>© <span id="year">2026</span> Jake Park</span><a href="https://github.com/JakePark2/CV">Built with curiosity. View source ↗</a></footer>
+  </main>
+  <script>
+    // Project filtering. The markup stays readable even without JavaScript.
+    const filters = document.querySelectorAll('[data-filter]');
+    const projects = [...document.querySelectorAll('.project')];
+    const count = document.querySelector('#result-count');
+    document.querySelector('.filters').hidden = false;
+    filters.forEach(button => button.addEventListener('click', () => {
+      const topic = button.dataset.filter;
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      projects.forEach(project => { project.hidden = topic !== 'all' && !project.dataset.category.split(' ').includes(topic); });
+      const visible = projects.filter(project => !project.hidden).length;
+      count.textContent = `${visible} project template${visible === 1 ? '' : 's'}`;
+    }));
+
+    // Highlight the section closest to the top of the visible content.
+    const navigation = [...document.querySelectorAll('.nav a')];
+    const sections = navigation.map(link => document.querySelector(link.getAttribute('href')));
+    let scheduled = false;
+    function updateNavigation() {
+      const offset = window.matchMedia('(max-width: 740px)').matches ? 160 : 100;
+      let current = sections[0];
+      sections.forEach(section => { if (section.getBoundingClientRect().top <= offset) current = section; });
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 10) current = sections[sections.length - 1];
+      navigation.forEach(link => {
+        if (link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      scheduled = false;
+    }
+    window.addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateNavigation); } }, { passive:true });
+    window.addEventListener('resize', updateNavigation);
+    updateNavigation();
+    document.querySelector('#year').textContent = new Date().getFullYear();
+    const printButton = document.querySelector('#print-cv');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
