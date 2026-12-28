@@ -3,11 +3,9 @@
   Jake's robotics portfolio · a dependency-free GitHub Pages starter.
   EDITING GUIDE
   1. Update the name, introduction, About, and CV sections below.
-  2. Replace the remaining project templates with real project descriptions.
-  3. Replace each .project-visual with an <img src="assets/your-photo.jpg"
-     alt="Describe your robot">. Keep the surrounding <figure>.
-  4. Change data-category to "hardware", "control", or "perception" to filter.
-  5. Add project-specific repository/demo links inside each project entry.
+  2. Update the cube solver description and media in assets/cube-solver/.
+  3. Add future projects inside #project-list when they are ready to share.
+  4. Update public contact details in the Contact section below.
   Publish: repository Settings → Pages → Deploy from a branch → main / (root).
   All styles, illustrations, and scripts are local; no build or install needed.
 -->
@@ -16,7 +14,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f8fa">
-  <meta name="description" content="Jake Park's robotics portfolio. A collection of projects, experiments, and notes on building robots.">
+  <meta name="description" content="Jake Park’s robotics portfolio, featuring a vision-guided robotic Rubik’s Cube solver, project demonstrations, and technical background.">
   <title>Jake Park — Robotics Portfolio</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2317273a'/%3E%3Ctext x='32' y='43' fill='white' font-family='sans-serif' font-size='32' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
   <style>
@@ -69,7 +67,7 @@
     .text-link { display:inline-flex; align-items:center; gap:8px; font-size:12px; border-bottom:1px solid transparent; }
     .text-link:hover { color:var(--accent); border-color:currentColor; }
     .hero-art { margin:0; min-width:0; position:relative; }
-    .hero-art svg { width:100%; height:auto; }
+    .hero-art img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:7px; margin-bottom:10px; }
     .art-caption { display:flex; justify-content:space-between; color:var(--muted); font:8px/1.5 var(--mono); letter-spacing:.05em; padding:0 14px; }
     section { scroll-margin-top:32px; }
     .section-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; border-top:1px solid var(--line); padding:28px 0 22px; }
@@ -153,6 +151,10 @@
     .contact { display:flex; justify-content:space-between; align-items:center; gap:25px; padding:26px 0 38px; }
     .contact h3 { margin:0 0 6px; font-size:21px; }
     .contact p { color:var(--muted); font-size:12px; margin:0; }
+    .contact-links { display:flex; flex-direction:column; align-items:flex-start; gap:9px; margin-top:16px; font-style:normal; }
+    .contact-link { display:inline-flex; gap:9px; align-items:center; font-size:13px; overflow-wrap:anywhere; }
+    .contact-link:hover { color:var(--accent); }
+    .contact-link span { min-width:0; }
     footer { display:flex; justify-content:space-between; gap:20px; border-top:1px solid var(--line); padding:20px 0 28px; color:var(--muted); font:9px/1.7 var(--mono); }
     footer a:hover { color:var(--accent); }
     .print-identity { display:none; }
@@ -171,49 +173,9 @@
   <a class="skip" href="#main">Skip to content</a>
   <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 H 0 V 24" fill="none" stroke="#d9e1e7" stroke-width=".6"/></pattern>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
       <symbol id="external" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
       <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.5 1.3-4.5-2.3-6.3-2.7M15.5 22v-3.5c0-1 .1-1.5-.5-2 3.2-.4 6.5-1.6 6.5-7a5.5 5.5 0 0 0-1.5-3.8A5 5 0 0 0 19.8 2s-1.2-.4-4 1.5a14 14 0 0 0-7.2 0C5.8 1.6 4.6 2 4.6 2a5 5 0 0 0-.2 3.7A5.5 5.5 0 0 0 3 9.5c0 5.4 3.3 6.6 6.5 7-.5.5-.6 1.1-.5 2V22"/></symbol>
-      <symbol id="arm" viewBox="0 0 360 280">
-        <path d="M47 230H321M180 246V42" stroke="#aab9c5" stroke-width="1" stroke-dasharray="4 5" fill="none"/>
-        <ellipse cx="173" cy="233" rx="76" ry="14" fill="#dde5eb"/>
-        <path d="M133 231 144 209H204L215 231Z" fill="#c1cdd8" stroke="#70869b" stroke-width="1.5"/>
-        <rect x="159" y="174" width="30" height="39" rx="5" fill="#e5ebf0" stroke="#70869b" stroke-width="1.5"/>
-        <path d="M174 179 122 112 136 100 189 166Z" fill="#a6bbcc" stroke="#607c94" stroke-width="1.5"/>
-        <path d="M129 101 227 60 234 78 136 119Z" fill="#d9e2e9" stroke="#607c94" stroke-width="1.5"/>
-        <path d="m233 69 28 32-12 10-29-32Z" fill="#abc5bf" stroke="#43897b" stroke-width="1.5"/>
-        <g fill="#f7f9fb" stroke="#607c94" stroke-width="1.7"><circle cx="174" cy="174" r="16"/><circle cx="129" cy="109" r="15"/><circle cx="230" cy="70" r="12"/></g>
-        <g fill="#70869b"><circle cx="174" cy="174" r="5"/><circle cx="129" cy="109" r="5"/><circle cx="230" cy="70" r="4"/></g>
-        <path d="m252 104 15 1 10 13m-25-14-1 16 10 12m16-14-6 5m-10 9 5-5" fill="none" stroke="#43897b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M190 174a23 23 0 0 0-27-23M145 110a23 23 0 0 0-7-19" fill="none" stroke="#167466" stroke-width="1.3"/>
-        <g font-family="monospace" font-size="9" fill="#6d8192"><text x="199" y="158">θ₁</text><text x="150" y="99">θ₂</text><text x="187" y="45">z</text><text x="319" y="245">x</text></g>
-        <circle cx="270" cy="125" r="3" fill="#167466"/><path d="M281 126h28" stroke="#167466" stroke-width="1" stroke-dasharray="2 3"/>
-      </symbol>
-      <symbol id="rover" viewBox="0 0 360 280">
-        <path d="M39 222H324" stroke="#b5c2cc" stroke-dasharray="4 5"/>
-        <path d="M53 228c20-17 40-22 60-12s29 5 39-8 48-4 71 2 45-7 66-23" fill="none" stroke="#167466" stroke-width="1.6" stroke-dasharray="5 5"/>
-        <ellipse cx="181" cy="216" rx="85" ry="13" fill="#dde5eb"/>
-        <g fill="#53697e" stroke="#354f64" stroke-width="1.5"><rect x="99" y="163" width="22" height="46" rx="8"/><rect x="243" y="163" width="22" height="46" rx="8"/><rect x="118" y="184" width="22" height="43" rx="8"/><rect x="222" y="184" width="22" height="43" rx="8"/></g>
-        <path d="m111 160 69-34 74 35-69 37Z" fill="#e4ebf0" stroke="#70869b" stroke-width="1.5"/>
-        <path d="M111 160v23l74 37v-22m0 22 69-36v-23" fill="#bdcdd9" stroke="#70869b" stroke-width="1.5"/>
-        <path d="m157 151 26-13 29 14-26 14Z" fill="#9db8b3" stroke="#43897b" stroke-width="1.5"/>
-        <path d="M171 148v-33h23v33m-23-33 10-6h23l-10 6m10-6v32l-10 7" fill="#d1dfe6" stroke="#70869b" stroke-width="1.5"/>
-        <circle cx="181" cy="129" r="5" fill="#167466"/>
-        <g fill="none" stroke="#76a79e" stroke-width="1.3"><path d="M149 104a45 45 0 0 1 64 0M136 91a64 64 0 0 1 91 0M123 78a82 82 0 0 1 117 0"/></g>
-        <path d="M184 181v13m-7-7 7-6 7 6" fill="none" stroke="#167466" stroke-width="1.5"/>
-      </symbol>
-      <symbol id="vision" viewBox="0 0 360 280">
-        <rect x="54" y="52" width="252" height="173" rx="5" fill="#e4ebf0" stroke="#8ca1b2" stroke-width="1.5"/>
-        <path d="M54 190 306 141M54 144l252 48M180 52v173" stroke="#cfdae2" fill="none"/>
-        <path d="m143 130 48-24 47 27-48 26Z" fill="#adc3d4" stroke="#70869b" stroke-width="1.5"/>
-        <path d="M143 130v49l47 27v-47m0 47 48-25v-48" fill="#c8d8e3" stroke="#70869b" stroke-width="1.5"/>
-        <path d="M127 136v-28h28m65 0h30v28m0 52v30h-28m-66 0h-29v-30" fill="none" stroke="#167466" stroke-width="2"/>
-        <rect x="127" y="83" width="66" height="17" rx="2" fill="#167466"/>
-        <text x="134" y="95" fill="white" font-family="monospace" font-size="8">OBJECT_01</text>
-        <g fill="#167466"><circle cx="143" cy="130" r="2.5"/><circle cx="191" cy="106" r="2.5"/><circle cx="238" cy="133" r="2.5"/><circle cx="190" cy="159" r="2.5"/></g>
-        <path d="M68 69h17m-17 0v17m224-17h-17m17 0v17M68 209h17m-17 0v-17m224 17h-17m17 0v-17" fill="none" stroke="#8ca1b2"/>
-      </symbol>
     </defs>
   </svg>
 
@@ -237,19 +199,19 @@
     <header class="hero">
       <div>
         <p class="eyebrow">Robotics &amp; engineering</p>
-        <h1>Building robots.<br><span>Learning by doing.</span></h1>
-        <p class="intro">Hi, I’m Jake. This is my workspace on the web — a collection of robotics projects, experiments, and the thinking behind them.</p>
+        <h1>Building a cube solver.<br><span>One turn at a time.</span></h1>
+        <p class="intro">Hi, I’m Jake. Explore my vision-guided Rubik’s Cube solver — from camera-based scanning and solving algorithms to an eight-servo Arduino mechanism.</p>
         <div class="hero-actions"><a class="button" href="#projects">Explore projects <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a><a class="text-link" href="#cv">View short CV <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
       </div>
-      <figure class="hero-art" aria-label="Technical illustration of a robotic arm">
-        <svg viewBox="0 0 360 280" role="img" aria-label="Robotic arm with labeled joint angles"><rect x="24" y="20" width="312" height="240" fill="url(#grid)"/><use href="#arm"/></svg>
-        <figcaption class="art-caption"><span>FIG. 01 — FROM IDEA TO MOTION</span><span>x / y / z</span></figcaption>
+      <figure class="hero-art">
+        <img src="assets/cube-solver/demo-poster.jpg" width="1280" height="720" alt="Jake’s robotic cube solver, with opposing grippers holding a Rubik’s Cube above its Arduino-controlled servo mechanism." decoding="async">
+        <figcaption class="art-caption"><span>FIG. 01 — ROBOTIC CUBE SOLVER</span><span>8 SERVOS</span></figcaption>
       </figure>
     </header>
 
     <section id="projects" aria-labelledby="projects-heading">
       <div class="section-heading"><div class="section-title"><span class="section-number">01</span><h2 id="projects-heading">Selected projects</h2></div><span class="section-note">A closer look at the work</span></div>
-      <div class="project-toolbar"><div class="filters" role="group" aria-label="Filter projects by topic" hidden><button class="filter" type="button" data-filter="all" aria-pressed="true">All projects</button><button class="filter" type="button" data-filter="hardware" aria-pressed="false">Hardware</button><button class="filter" type="button" data-filter="control" aria-pressed="false">Control</button><button class="filter" type="button" data-filter="perception" aria-pressed="false">Perception</button></div><span id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true">1 project · 2 templates</span></div>
+      <div class="project-toolbar"><span id="result-count" class="result-count">1 project</span></div>
       <div id="project-list">
         <!-- FEATURED PROJECT: assets live in assets/cube-solver/. -->
         <article id="cube-solver" class="project project-featured" data-category="hardware control perception" aria-labelledby="cube-title">
@@ -286,16 +248,6 @@
             </div>
           </div>
           <ul class="tags" aria-label="Technologies used"><li>Python</li><li>OpenCV</li><li>VPython</li><li>Kociemba</li><li>CFOP / PLL algorithms</li><li>Arduino C++</li><li>Serial communication</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        </article>
-        <!-- PROJECT TEMPLATE 02 -->
-        <article class="project" data-template="true" data-category="hardware control" aria-labelledby="rover-title">
-          <figure class="project-figure"><svg class="project-visual" viewBox="0 0 360 280" role="img" aria-label="Placeholder schematic of a wheeled mobile robot"><rect width="360" height="280" fill="url(#grid)"/><use href="#rover"/></svg><figcaption class="figure-label"><span>02 / MOBILE ROBOTICS</span><span>SCHEMATIC PLACEHOLDER</span></figcaption></figure>
-          <div><p class="project-meta"><span class="template-label">Project template</span><span>Hardware / Control</span></p><h3 id="rover-title">Mobile robot</h3><p class="project-description">A space for a robot that moves through the world. Introduce your platform, how it senses its surroundings, and the approach you used to plan and control its motion.</p><ul class="tags" aria-label="Example topics"><li>Embedded systems</li><li>Navigation</li><li>Sensors</li></ul><details><summary>Project notes</summary><div class="project-details"><p><strong>Goal:</strong> Describe the environment and navigation task.</p><p><strong>My contribution:</strong> Add your chassis, firmware, or planning work.</p><p><strong>Outcome:</strong> Document a real test, its limitations, and your next iteration.</p><p>Add your build photos, source code, or a short demonstration here.</p></div></details></div>
-        </article>
-        <!-- PROJECT TEMPLATE 03 -->
-        <article class="project" data-template="true" data-category="perception" aria-labelledby="vision-title">
-          <figure class="project-figure"><svg class="project-visual" viewBox="0 0 360 280" role="img" aria-label="Placeholder computer vision illustration with an object bounding box"><rect width="360" height="280" fill="url(#grid)"/><use href="#vision"/></svg><figcaption class="figure-label"><span>03 / ROBOT PERCEPTION</span><span>SCHEMATIC PLACEHOLDER</span></figcaption></figure>
-          <div><p class="project-meta"><span class="template-label">Project template</span><span>Perception</span></p><h3 id="vision-title">Robot vision</h3><p class="project-description">Use this entry for a camera or perception experiment. Explain what the robot needs to see, how you process the images, and how that information informs its behavior.</p><ul class="tags" aria-label="Example topics"><li>Computer vision</li><li>Image processing</li><li>Perception</li></ul><details><summary>Project notes</summary><div class="project-details"><p><strong>Goal:</strong> Explain the visual task and why it matters to your robot.</p><p><strong>My contribution:</strong> Describe the camera setup and processing pipeline.</p><p><strong>Outcome:</strong> Add sample outputs and observations from testing.</p><p>Replace the schematic with your own image, and link your implementation here.</p></div></details></div>
         </article>
       </div>
     </section>
@@ -334,29 +286,21 @@
 
     <section id="contact" aria-labelledby="contact-heading">
       <div class="section-heading"><div class="section-title"><span class="section-number">04</span><h2 id="contact-heading">Contact</h2></div></div>
-      <div class="contact"><div><h3>Find me on GitHub.</h3><p>Explore my code and follow what I’m building next.</p><!-- Add a public contact address here if you want one. --></div><a class="button outline-button" href="https://github.com/JakePark2"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> @JakePark2 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></div>
+      <div class="contact">
+        <div>
+          <h3>Get in touch.</h3>
+          <p>Email or call me, or explore my work on GitHub.</p>
+          <address class="contact-links">
+            <a class="contact-link" href="mailto:parkjake574@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>parkjake574@gmail.com</span></a>
+            <a class="contact-link" href="tel:+821072517464"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 3 3 5-3 3a15 15 0 0 0 6 6l3-3 5 3c-1 4-4 5-8 3A23 23 0 0 1 4 11C2 7 3 4 7 3Z"/></svg><span>+82 10-7251-7464 (Korea)</span></a>
+          </address>
+        </div>
+        <a class="button outline-button" href="https://github.com/JakePark2"><svg class="icon" aria-hidden="true"><use href="#github"/></svg> @JakePark2 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
     </section>
     <footer><span>© <span id="year">2026</span> Jake Park</span><a href="https://github.com/JakePark2/CV">Built with curiosity. View source ↗</a></footer>
   </main>
   <script>
-    // Project filtering. The markup stays readable even without JavaScript.
-    const filters = document.querySelectorAll('[data-filter]');
-    const projects = [...document.querySelectorAll('.project')];
-    const count = document.querySelector('#result-count');
-    document.querySelector('.filters').hidden = false;
-    filters.forEach(button => button.addEventListener('click', () => {
-      const topic = button.dataset.filter;
-      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
-      projects.forEach(project => { project.hidden = topic !== 'all' && !project.dataset.category.split(' ').includes(topic); });
-      const visible = projects.filter(project => !project.hidden);
-      const completed = visible.filter(project => project.dataset.template !== 'true').length;
-      const templates = visible.length - completed;
-      const labels = [];
-      if (completed) labels.push(`${completed} project${completed === 1 ? '' : 's'}`);
-      if (templates) labels.push(`${templates} template${templates === 1 ? '' : 's'}`);
-      count.textContent = labels.join(' · ') || 'No projects';
-    }));
-
     // Highlight the section closest to the top of the visible content.
     const navigation = [...document.querySelectorAll('.nav a')];
     const sections = navigation.map(link => document.querySelector(link.getAttribute('href')));
